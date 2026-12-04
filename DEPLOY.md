@@ -1,69 +1,22 @@
-# Deploying the portfolio to GitHub Pages (free domain)
+# GitHub Pages deployment
 
-This portfolio is a static React app, so it can be hosted for free on
-**GitHub Pages** at `https://apshaxma.github.io/`.
+The `Apshaxma/portfolio` project site URL is <https://apshaxma.github.io/portfolio/>. In the repository’s **Settings → Pages**, select **GitHub Actions** as the source. The existing workflow builds and publishes on pushes to `main` or a manual workflow run.
 
-## One-time setup
-
-### 1. Create the repo
-
-Go to **github.com/new** and create a **public** repository named:
-
-```
-Apshaxma.github.io
-```
-
-> ⚠️ The name must match your username exactly — that's what gives you the
-> `https://apshaxma.github.io` domain. Don't initialize it with a README.
-
-### 2. Push the code
+## Reproduce the Pages build
 
 ```bash
-# from the folder containing this project
-git init
-git add .
-git commit -m "Add AI engineer portfolio"
-git branch -M main
-git remote add origin https://github.com/Apshaxma/Apshaxma.github.io.git
-git push -u origin main
+npm ci
+npm test
+npm run build:gh
+npm run preview -- --config vite.gh.config.ts
 ```
 
-### 3. Add the Convex endpoint secret
+Open the preview under `/portfolio/`. The build writes `dist/` as the artifact root. Vite and React Router use `/portfolio/` for the assets and route basename. A postbuild script emits HTML for `/resume`, each case study and the existing account routes, along with a sitemap. Deploying those files lets Pages serve known deep links normally. Unknown paths receive the SPA shell with HTTP 404 and React Router displays the missing-page view at the original URL.
 
-The deployed site talks to the Convex backend (visitors counter, AI assistant).
-In your repo go to **Settings → Secrets and variables → Actions** and add a
-repository secret:
+`npm run dev` and `npm run build` keep the root-based standard Vite configuration.
 
-| Name | Value |
-|---|---|
-| `VITE_CONVEX_URL` | your Convex deployment URL (e.g. `https://majestic-wildcat-199.convex.cloud`) |
+## Convex
 
-### 4. Enable GitHub Pages
+The workflow sets the public `VITE_CONVEX_URL` used by the existing deployment. The assistant matches common questions against the local project knowledge immediately. For optional cloud answers, deploy the matching `src/convex` code separately and configure `OPENAI_API_KEY` exclusively in Convex. The frontend sends a knowledge revision and falls back locally when the hosted action is absent, older, unreachable or unconfigured. Account and visitor-counter behavior depends on the existing Convex configuration.
 
-**Settings → Pages** and set **Source** to **GitHub Actions**.
-
-### 5. Done 🎉
-
-On every push to `main`, the workflow in `.github/workflows/deploy.yml`
-builds the app and deploys it. Live at:
-
-```
-https://apshaxma.github.io/
-```
-
-## Notes
-
-- **Deep links work** — `/resume` etc. are handled by `public/404.html`
-  (SPA fallback) + a restore hook in `src/main.tsx`.
-- **Secrets are safe** — `.env.local` (with `CONVEX_DEPLOY_KEY`) is
-  gitignored and never pushed. Only the public Convex URL is used in CI.
-- **Sign-in (auth)** — the `/dashboard` route requires Convex Auth; its
-  callback URL is tied to the Convex deployment. The public portfolio
-  (landing, projects, resume, contact) works fully without signing in.
-- **Alternative repo name** — if you name the repo something else
-  (e.g. `portfolio`), the site lives at `https://apshaxma.github.io/portfolio/`
-  and the build config needs `base: "/portfolio/"` added to
-  `vite.gh.config.ts`.
-- **Manual build** — `npm run build:gh` produces the static site in `dist/`
-  using `vite.gh.config.ts` (same as the real config, minus the platform's
-  `vlyPlugin`, which isn't needed for a standalone deployment).
+The host-level `robots.txt` at `/robots.txt` is controlled by the root-domain site. This repository publishes its sitemap and a project-local robots file under `/portfolio/`, and emits page-level robots directives.

@@ -15,6 +15,7 @@ import {
   Mail,
   Navigation,
 } from "lucide-react";
+import { useNavigate } from "react-router";
 import { NAV_LINKS, PROFILE, PROJECTS } from "../data";
 
 type CommandPaletteProps = {
@@ -23,11 +24,12 @@ type CommandPaletteProps = {
 };
 
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
+  const navigate = useNavigate();
   const scrollTo = (id: string) => {
     onOpenChange(false);
-    window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    }, 80);
+    if (window.location.hash === `#${id}`)
+      document.getElementById(id)?.scrollIntoView();
+    else navigate({ hash: id });
   };
 
   const copyEmail = () => {
@@ -54,11 +56,17 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
         <CommandGroup heading="Projects">
           {PROJECTS.map((project) => (
-            <CommandItem key={project.id} onSelect={() => scrollTo("projects")}>
+            <CommandItem
+              key={project.id}
+              onSelect={() => {
+                onOpenChange(false);
+                navigate(`/projects/${project.id}`);
+              }}
+            >
               <FolderGit2 className="size-4" />
               {project.title}
               <span className="text-xs text-muted-foreground">
-                {project.categoryLabel}
+                {project.field}
               </span>
             </CommandItem>
           ))}
@@ -82,11 +90,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <CommandItem
             onSelect={() => {
               onOpenChange(false);
-              window.location.href = PROFILE.resumePath;
+              navigate("/resume");
             }}
           >
             <FileText className="size-4" />
-            View Resume
+            View résumé
           </CommandItem>
           <CommandItem onSelect={copyEmail}>
             <Copy className="size-4" />

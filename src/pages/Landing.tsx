@@ -1,28 +1,30 @@
-import { motion } from "framer-motion";
 import { lazy, Suspense, useEffect, useState } from "react";
+import { useLocation } from "react-router";
 import { About } from "@/portfolio/components/About";
 import { Assistant } from "@/portfolio/components/Assistant";
-import { Backdrop } from "@/portfolio/components/Backdrop";
 import { Contact } from "@/portfolio/components/Contact";
-import { CursorGlow } from "@/portfolio/components/CursorGlow";
 import { Experience } from "@/portfolio/components/Experience";
 import { Footer } from "@/portfolio/components/Footer";
-import { GitHub } from "@/portfolio/components/GitHub";
 import { Hero } from "@/portfolio/components/Hero";
 import { Navbar } from "@/portfolio/components/Navbar";
 import { Projects } from "@/portfolio/components/Projects";
-import { ScrollProgress } from "@/portfolio/components/ScrollProgress";
 import { Skills } from "@/portfolio/components/Skills";
-import { CommandPalette } from "@/portfolio/components/CommandPalette";
+import { PageMeta } from "@/portfolio/components/PageMeta";
+
+const CommandPalette = lazy(() =>
+  import("@/portfolio/components/CommandPalette").then((module) => ({
+    default: module.CommandPalette,
+  })),
+);
 
 export default function Landing() {
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const { hash, key } = useLocation();
 
-  // Ctrl/Cmd + K opens the command palette
   useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
         setPaletteOpen((open) => !open);
       }
     }
@@ -30,42 +32,32 @@ export default function Landing() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // deep-link to a section on load
   useEffect(() => {
-    if (window.location.hash) {
-      const el = document.getElementById(window.location.hash.slice(1));
-      if (el) {
-        window.setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 120);
-      }
-    }
-  }, []);
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [hash, key]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="relative min-h-screen overflow-x-clip"
-    >
-      <Backdrop />
-      <ScrollProgress />
-      <CursorGlow />
+    <div id="top" className="portfolio-site">
+      <PageMeta />
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
-
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
-        <About />
+        <Projects group="featured" />
+        <Projects group="research" />
         <Skills />
-        <Projects />
         <Experience />
-        <GitHub />
+        <About />
         <Contact />
       </main>
-
       <Footer />
-
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      {paletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+        </Suspense>
+      )}
       <Assistant />
-    </motion.div>
+    </div>
   );
 }
