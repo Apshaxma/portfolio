@@ -27,7 +27,7 @@ const internshipList = INTERNSHIPS.map(
 ).join(", ");
 const employment = `Ashutosh has professional internship experience. His roles were ${internshipList}. He is seeking his first full-time AI/ML engineering opportunity.`;
 const identity = `${PROFILE.name} is an ${PROFILE.role} based in ${PROFILE.location}. He graduated in ${PROFILE.graduationYear}. ${PROFILE.experienceSummary} ${roles}`;
-const education = `${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.location}, ${PROFILE.education.years}. He graduated in ${PROFILE.graduationYear}.`;
+const education = `${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.location}, ${PROFILE.education.years}. He graduated in ${PROFILE.graduationYear} with a CGPA of ${PROFILE.education.cgpa}.`;
 const skills = `His project stack includes ${[...new Set(SKILL_GROUPS.flatMap((group) => group.skills))].join(", ")}.`;
 const internshipSkills = `Across his internships, Ashutosh used ${[...new Set(INTERNSHIPS.flatMap((internship) => internship.technologies))].join(", ")}.`;
 const featured = `His featured projects are ${PROJECTS.filter(
@@ -205,6 +205,8 @@ export function portfolioReply(question: string): string | undefined {
       "education",
       "educational",
       "degree",
+      "cgpa",
+      "gpa",
       "study",
       "college",
       "tiss",

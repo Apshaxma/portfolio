@@ -113,7 +113,7 @@ export default function Resume() {
           <h3>{PROFILE.education.degree}</h3>
           <p>
             {PROFILE.education.school}, {PROFILE.education.location} ·{" "}
-            {PROFILE.education.years}
+            {PROFILE.education.years} · CGPA {PROFILE.education.cgpa}
           </p>
         </section>
       </main>
