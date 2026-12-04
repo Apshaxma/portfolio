@@ -1,3 +1,6 @@
+const internshipFocus =
+  "Python development, data analytics and AI applications";
+
 export const PROFILE = {
   name: "Ashutosh Sharma",
   role: "AI/ML Engineer",
@@ -8,20 +11,154 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/ashutosh-sharma-339074368/",
   website: "https://apshaxma.github.io/portfolio/",
   availability: "Open to full-time opportunities",
-  targets: "AI/ML, Machine Learning, Applied AI and Generative AI engineering",
+  targets: [
+    "AI Engineer",
+    "Machine Learning Engineer",
+    "Generative AI Engineer",
+    "Applied AI Engineer",
+    "Python Developer",
+    "Data Scientist",
+  ],
+  graduationYear: 2026,
+  experienceSummary: `AI/ML graduate with internship experience in ${internshipFocus}.`,
+  projectFocus:
+    "I build and evaluate systems for machine learning, conversational AI, agent workflows, document retrieval and Python backends.",
+  careerGoal: "Seeking my first full-time AI/ML engineering opportunity.",
+  seoDescription: `Ashutosh Sharma, AI/ML Engineer and 2026 graduate with internship experience in ${internshipFocus}. Explore projects in machine learning, generative AI, RAG and agent workflows.`,
+  resumeDescription: `Résumé of Ashutosh Sharma, AI/ML Engineer and 2026 graduate, covering internships in ${internshipFocus} and selected engineering projects.`,
+  resumeFilename: "ashutosh-sharma-resume.pdf",
   education: {
     degree: "B.Sc. in Artificial Intelligence and Machine Learning",
     school: "Tata Institute of Social Sciences (TISS)",
+    location: "Mumbai",
     years: "2023–2026",
   },
 } as const;
 
 export const NAV_LINKS = [
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
+
+type Month =
+  `${number}-${"01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12"}`;
+
+type Internship = {
+  company: string;
+  title: string;
+  type: "Internship";
+  start: Month;
+  end: Month;
+  location?: string;
+  aliases: string[];
+  summary: string;
+  responsibilities: [string, string, string];
+  technologies: string[];
+};
+
+export const INTERNSHIPS: Internship[] = [
+  {
+    company: "ARCAP REIT / Areca Solutions",
+    title: "AI Applications Intern",
+    type: "Internship",
+    start: "2025-12",
+    end: "2026-05",
+    location: "Remote",
+    aliases: ["arcap", "areca", "ai applications intern"],
+    summary:
+      "Contributed to conversational voice AI applications and model integration.",
+    responsibilities: [
+      "Contributed to voice AI workflows combining speech-to-text, LLMs and text-to-speech.",
+      "Assisted with integrating AI models into application workflows.",
+      "Tested conversational pipelines and investigated response quality, integration failures and edge cases.",
+    ],
+    technologies: [
+      "Python",
+      "Generative AI",
+      "LLMs",
+      "Speech-to-Text",
+      "Text-to-Speech",
+      "Conversational AI",
+      "API Integration",
+    ],
+  },
+  {
+    company: "Trendalytix.in",
+    title: "Data Analyst Intern",
+    type: "Internship",
+    start: "2024-12",
+    end: "2025-12",
+    location: "Remote",
+    aliases: ["trendalytix", "data analyst intern"],
+    summary: "Worked on HR analytics and an internal knowledge assistant.",
+    responsibilities: [
+      "Preprocessed HR data and supported structured reporting on workforce trends.",
+      "Contributed to dashboards for exploring HR metrics and workforce patterns.",
+      "Supported document retrieval and response testing for a RAG-based HR assistant.",
+    ],
+    technologies: [
+      "Python",
+      "Data Analysis",
+      "Data Preprocessing",
+      "Data Visualization",
+      "HR Analytics",
+      "RAG",
+      "NLP",
+      "LLM Applications",
+    ],
+  },
+  {
+    company: "SoftScribble",
+    title: "Python Developer Intern",
+    type: "Internship",
+    start: "2023-11",
+    end: "2024-11",
+    location: "Byculla, Mumbai",
+    aliases: ["softscribble", "soft scribble", "python developer intern"],
+    summary: "Contributed to Python automation and broker API integrations.",
+    responsibilities: [
+      "Contributed to Python automation tools for business workflows.",
+      "Supported broker API integrations, trade execution, data handling and monitoring.",
+      "Assisted with debugging, testing and maintaining Python applications.",
+    ],
+    technologies: [
+      "Python",
+      "REST APIs",
+      "Broker API Integration",
+      "Automation",
+      "Data Processing",
+      "Debugging",
+      "Software Testing",
+    ],
+  },
+];
+
+const months = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function formatMonth(value: Month) {
+  const [year, month] = value.split("-");
+  return `${months[Number(month) - 1]} ${year}`;
+}
+
+export function internshipDates({ start, end }: Internship) {
+  return `${formatMonth(start)} – ${formatMonth(end)}`;
+}
 
 type Evidence = { label: string; value: string };
 type Node = { title: string; detail: string };

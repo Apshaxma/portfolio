@@ -7,7 +7,7 @@ const routes = [
   {
     path: "resume",
     title: "Résumé",
-    description: "Project-focused résumé for Ashutosh Sharma, AI/ML Engineer.",
+    description: PROFILE.resumeDescription,
   },
   ...PROJECTS.map((project) => ({
     path: `projects/${project.id}`,

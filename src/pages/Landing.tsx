@@ -4,6 +4,7 @@ import { About } from "@/portfolio/components/About";
 import { Assistant } from "@/portfolio/components/Assistant";
 import { Contact } from "@/portfolio/components/Contact";
 import { Experience } from "@/portfolio/components/Experience";
+import { InternshipTimeline } from "@/portfolio/components/InternshipTimeline";
 import { Footer } from "@/portfolio/components/Footer";
 import { Hero } from "@/portfolio/components/Hero";
 import { Navbar } from "@/portfolio/components/Navbar";
@@ -45,6 +46,7 @@ export default function Landing() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Projects group="featured" />
+        <InternshipTimeline />
         <Projects group="research" />
         <Skills />
         <Experience />

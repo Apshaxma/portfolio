@@ -1,4 +1,10 @@
-import { PROFILE, PROJECTS, SKILL_GROUPS } from "./data.ts";
+import {
+  INTERNSHIPS,
+  PROFILE,
+  PROJECTS,
+  SKILL_GROUPS,
+  internshipDates,
+} from "./data.ts";
 
 const normalize = (value: string) =>
   value
@@ -14,28 +20,42 @@ const aliases = [
   ["bharatvoice", "bharat voice", "asr", "speech engineering"],
 ];
 const contact = `Email Ashutosh at ${PROFILE.email}. LinkedIn: ${PROFILE.linkedin}. GitHub: ${PROFILE.github}. He is based in ${PROFILE.location}.`;
-const roles = `Ashutosh is seeking his first full-time role in ${PROFILE.targets}.`;
-const employment = `His portfolio documents education and project work. He is seeking his first full-time role in ${PROFILE.targets}.`;
-const identity = `${PROFILE.name} is an ${PROFILE.role} based in ${PROFILE.location}. ${roles}`;
-const education = `${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.years}.`;
+const roles = `Ashutosh is seeking his first full-time role. His target roles include ${PROFILE.targets.join(", ")}.`;
+const internshipList = INTERNSHIPS.map(
+  (internship) =>
+    `${internship.title} at ${internship.company} (${internshipDates(internship)})`,
+).join(", ");
+const employment = `Ashutosh has professional internship experience. His roles were ${internshipList}. He is seeking his first full-time AI/ML engineering opportunity.`;
+const identity = `${PROFILE.name} is an ${PROFILE.role} based in ${PROFILE.location}. He graduated in ${PROFILE.graduationYear}. ${PROFILE.experienceSummary} ${roles}`;
+const education = `${PROFILE.education.degree}, ${PROFILE.education.school}, ${PROFILE.education.location}, ${PROFILE.education.years}. He graduated in ${PROFILE.graduationYear}.`;
 const skills = `His project stack includes ${[...new Set(SKILL_GROUPS.flatMap((group) => group.skills))].join(", ")}.`;
-const featured = `Start with ${PROJECTS.filter(
+const internshipSkills = `Across his internships, Ashutosh used ${[...new Set(INTERNSHIPS.flatMap((internship) => internship.technologies))].join(", ")}.`;
+const featured = `His featured projects are ${PROJECTS.filter(
   (project) => project.group === "featured",
 )
   .map((project) => project.title)
-  .join(
-    ", ",
-  )}. The research section also covers Veritas AI and BharatVoice AI.`;
+  .join(", ")}. His research projects are ${PROJECTS.filter(
+  (project) => project.group === "research",
+)
+  .map((project) => project.title)
+  .join(" and ")}.`;
+
+function describeInternship(internship: (typeof INTERNSHIPS)[number]) {
+  const location = internship.location ? `, ${internship.location}` : "";
+  return `${internship.title} at ${internship.company} (${internshipDates(internship)}${location}). ${internship.summary} ${internship.responsibilities.join(" ")} Technologies included ${internship.technologies.join(", ")}.`;
+}
+
 const describe = (project: (typeof PROJECTS)[number]) =>
   `${project.title}. ${project.summary} ${project.highlights.join(". ")}. ${project.results[0].value} — ${project.results[0].label}. ${project.limitations}`;
 
-export const KNOWLEDGE_REVISION = "portfolio-case-studies-v3";
+export const KNOWLEDGE_REVISION = "portfolio-experience-v1";
 export const FALLBACK_REPLY =
-  "I can help with Ashutosh’s projects, project limitations, technical skills, education or contact information. Try asking about AeroCast’s validation results or how to reach him.";
+  "I can help with Ashutosh’s projects, project limitations, internships, technical skills, education or contact information. Try asking about AeroCast’s validation results or how to reach him.";
 export const ASSISTANT_KNOWLEDGE = [
   identity,
   education,
   employment,
+  ...INTERNSHIPS.map(describeInternship),
   contact,
   skills,
   featured,
@@ -49,6 +69,35 @@ export function portfolioReply(question: string): string | undefined {
   const text = ` ${normalize(question)} `;
   const includes = (terms: string[]) =>
     terms.some((term) => text.includes(` ${term} `));
+  // Employer names identify experience even when the question mentions a
+  // technology that also matches a project.
+  const employers = INTERNSHIPS.filter((internship) =>
+    includes(internship.aliases),
+  );
+  if (employers.length) return employers.map(describeInternship).join("\n\n");
+  if (
+    includes([
+      "intern",
+      "internship",
+      "internships",
+      "companies",
+      "employers",
+      "worked with",
+    ])
+  ) {
+    if (
+      includes([
+        "technology",
+        "technologies",
+        "tech",
+        "skills",
+        "stack",
+        "tools",
+      ])
+    )
+      return internshipSkills;
+    return employment;
+  }
   const matches = PROJECTS.filter((_, index) => includes(aliases[index]));
   const asksAboutLimits = includes([
     "limitation",
@@ -109,7 +158,8 @@ export function portfolioReply(question: string): string | undefined {
       "employment",
       "professional experience",
       "work experience",
-      "internship",
+      "full time professional experience",
+      "full time employment",
     ])
   )
     return employment;
@@ -151,7 +201,17 @@ export function portfolioReply(question: string): string | undefined {
   )
     return featured;
   if (
-    includes(["education", "degree", "study", "college", "tiss", "university"])
+    includes([
+      "education",
+      "educational",
+      "degree",
+      "study",
+      "college",
+      "tiss",
+      "university",
+      "graduation",
+      "graduated",
+    ])
   )
     return education;
   if (includes(["who", "ashutosh", "about you", "about him", "introduce"]))

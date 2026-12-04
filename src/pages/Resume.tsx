@@ -1,8 +1,17 @@
-import { Printer } from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "react-router";
 import { PageMeta } from "@/portfolio/components/PageMeta";
-import { PROFILE, PROJECTS, SKILL_GROUPS } from "@/portfolio/data";
+import {
+  INTERNSHIPS,
+  PROFILE,
+  PROJECTS,
+  SKILL_GROUPS,
+  internshipDates,
+} from "@/portfolio/data";
+
+const featuredProjects = PROJECTS.filter(
+  (project) => project.group === "featured",
+);
 
 export default function Resume() {
   useEffect(() => {
@@ -13,21 +22,29 @@ export default function Resume() {
     <div className="resume-view">
       <PageMeta
         title="Résumé"
-        description="Project-focused résumé for Ashutosh Sharma, AI/ML Engineer."
+        description={PROFILE.resumeDescription}
         path="resume"
       />
       <nav className="resume-toolbar" aria-label="Résumé actions">
         <Link className="button" to="/">
           Back to portfolio
         </Link>
-        <button
-          type="button"
-          className="button button-primary"
-          onClick={() => window.print()}
-        >
-          <Printer size={17} aria-hidden="true" />
-          Print / Save as PDF
-        </button>
+        <div className="resume-actions">
+          <a
+            className="button button-primary"
+            href={`${import.meta.env.BASE_URL}${PROFILE.resumeFilename}`}
+            download={PROFILE.resumeFilename}
+          >
+            Download PDF
+          </a>
+          <button
+            type="button"
+            className="button"
+            onClick={() => window.print()}
+          >
+            Print / Save as PDF
+          </button>
+        </div>
       </nav>
       <main className="resume-paper">
         <header>
@@ -42,26 +59,11 @@ export default function Resume() {
           </address>
         </header>
         <section>
-          <h2>Profile</h2>
+          <h2>Professional summary</h2>
           <p>
-            Early-career AI/ML engineer seeking a first full-time role. Builds
-            and evaluates Python systems for agent orchestration, retrieval and
-            applied machine learning.
+            {PROFILE.experienceSummary} {PROFILE.projectFocus}{" "}
+            {PROFILE.careerGoal}
           </p>
-        </section>
-        <section>
-          <h2>Selected engineering projects</h2>
-          {PROJECTS.map((project) => (
-            <article className="resume-project" key={project.id}>
-              <h3>
-                <a href={project.github}>{project.title}</a>
-              </h3>
-              <p>
-                {project.summary} {project.results[0].value} ·{" "}
-                {project.results[0].label}.
-              </p>
-            </article>
-          ))}
         </section>
         <section>
           <h2>Technical skills</h2>
@@ -74,10 +76,44 @@ export default function Resume() {
           </ul>
         </section>
         <section>
+          <h2>Internship experience</h2>
+          {INTERNSHIPS.map((internship) => (
+            <article className="resume-internship" key={internship.company}>
+              <h3>
+                {internship.title} · {internship.company}
+              </h3>
+              <p className="resume-internship-meta">
+                {internshipDates(internship)}
+                {internship.location && ` · ${internship.location}`}
+              </p>
+              <ul>
+                {internship.responsibilities.map((responsibility) => (
+                  <li key={responsibility}>{responsibility}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </section>
+        <section>
+          <h2>Selected engineering projects</h2>
+          {featuredProjects.map((project) => (
+            <article className="resume-project" key={project.id}>
+              <h3>
+                <a href={project.github}>{project.title}</a>
+              </h3>
+              <p>
+                {project.summary} {project.results[0].value} ·{" "}
+                {project.results[0].label}.
+              </p>
+            </article>
+          ))}
+        </section>
+        <section>
           <h2>Education</h2>
           <h3>{PROFILE.education.degree}</h3>
           <p>
-            {PROFILE.education.school}, Mumbai · {PROFILE.education.years}
+            {PROFILE.education.school}, {PROFILE.education.location} ·{" "}
+            {PROFILE.education.years}
           </p>
         </section>
       </main>

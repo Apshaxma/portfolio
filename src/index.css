@@ -1311,3 +1311,107 @@
     break-inside: avoid;
   }
 }
+
+.internship-timeline {
+  position: relative;
+  display: grid;
+  gap: 1.15rem;
+  padding-inline-start: 1.5rem;
+}
+.internship-timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.75rem;
+  inset-inline-start: 0.3rem;
+  border-inline-start: 1px solid var(--site-border);
+}
+.internship-entry {
+  position: relative;
+  min-width: 0;
+}
+.internship-entry::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.35rem;
+  inset-inline-start: -1.5rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--site-mint);
+  box-shadow: 0 0 0 4px var(--site-bg);
+}
+.internship-card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 16rem;
+}
+.internship-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.7rem 1.5rem;
+  margin-bottom: 0.9rem;
+}
+.internship-header .internship-role {
+  margin-top: 0.3rem;
+  color: var(--site-ink);
+  font-weight: 600;
+}
+.internship-meta {
+  display: grid;
+  justify-items: end;
+  gap: 0.25rem;
+  line-height: 1.4;
+  font-size: 0.85rem;
+}
+.internship-type {
+  color: var(--site-violet);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.internship-responsibilities {
+  list-style: disc;
+  padding-inline-start: 1.15rem;
+  margin-block: 0.7rem 0.95rem;
+  color: var(--site-muted);
+}
+.internship-responsibilities li + li {
+  margin-block-start: 0.35rem;
+}
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.resume-internship + .resume-internship {
+  margin-top: 0.5rem;
+}
+.resume-internship-meta {
+  font-size: 0.9em;
+}
+.resume-internship ul {
+  list-style: disc;
+  padding-inline-start: 1.15rem;
+}
+@media (max-width: 740px) {
+  .internship-card {
+    contain-intrinsic-block-size: auto 35rem;
+  }
+  .internship-meta {
+    justify-items: start;
+  }
+}
+@media print {
+  .resume-internship,
+  .resume-paper section:last-child {
+    break-inside: avoid;
+  }
+  .resume-skills li + li {
+    margin-top: 1pt;
+  }
+  .resume-project + .resume-project {
+    margin-top: 3pt;
+  }
+  .resume-internship + .resume-internship {
+    margin-top: 4pt;
+  }
+}

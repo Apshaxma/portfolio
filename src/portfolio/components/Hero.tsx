@@ -17,10 +17,7 @@ export function Hero() {
         </h1>
         <p className="hero-role">{PROFILE.role}</p>
         <p className="hero-description">
-          I build intelligent systems with machine learning, generative AI and
-          Python. My projects span agent workflows, document retrieval and
-          forecasting, with an emphasis on measuring where each approach works
-          and where it falls short.
+          {PROFILE.experienceSummary} {PROFILE.projectFocus}
         </p>
         <div className="button-row">
           <Link className="button button-primary" to="/#projects">
