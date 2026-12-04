@@ -1,6 +1,6 @@
 # Ashutosh Sharma | AI/ML Engineering Portfolio
 
-The [portfolio](https://apshaxma.github.io/portfolio/) presents six AI/ML case studies, evidence-based skills, a printable résumé and a portfolio assistant. React, TypeScript, Vite, Tailwind, React Router and Framer Motion power the frontend. Convex supports the optional visitor counter, assistant model and account routes.
+The [portfolio](https://apshaxma.github.io/portfolio/) presents six AI/ML case studies, evidence-based skills, a printable résumé and a portfolio assistant. React, TypeScript, Vite, Tailwind, React Router and Framer Motion power the frontend. Convex supports the optional visitor counter and account routes. The browser assistant answers from the release’s portfolio data.
 
 ## Development
 
