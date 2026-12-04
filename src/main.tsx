@@ -5,19 +5,14 @@ import { ConvexAuthProvider } from "@convex-dev/auth/react";
 import { ConvexReactClient } from "convex/react";
 import React, { StrictMode, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  BrowserRouter,
-  Route,
-  Routes,
-  useLocation,
-  useNavigate,
-} from "react-router";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import "./index.css";
 
 // Lazy load route components for better code splitting
 const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
+const CaseStudy = lazy(() => import("./pages/CaseStudy.tsx"));
 const ResumePage = lazy(() => import("./pages/Resume.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
@@ -86,7 +81,9 @@ class RootErrorBoundary extends React.Component<
   }
 }
 
-const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
+const convexUrl = import.meta.env.VITE_CONVEX_URL;
+const convex = convexUrl ? new ConvexReactClient(convexUrl) : null;
+const basename = import.meta.env.BASE_URL;
 
 function RouteSyncer() {
   const location = useLocation();
@@ -99,7 +96,7 @@ function RouteSyncer() {
 
   useEffect(() => {
     function handleMessage(event: MessageEvent) {
-      if (event.data?.type === "navigate") {
+      if (event.source === window.parent && event.data?.type === "navigate") {
         if (event.data.direction === "back") window.history.back();
         if (event.data.direction === "forward") window.history.forward();
       }
@@ -111,53 +108,62 @@ function RouteSyncer() {
   return null;
 }
 
-/** GitHub Pages SPA fallback: public/404.html saves the requested deep link
- *  (e.g. /resume) before redirecting to "/". Restore it here so shared links
- *  land on the right route. */
-function RestoreGhPagesPath() {
-  const navigate = useNavigate();
-  useEffect(() => {
-    const saved = sessionStorage.getItem("gh-pages-redirect");
-    if (saved && saved !== "/") {
-      sessionStorage.removeItem("gh-pages-redirect");
-      navigate(saved, { replace: true });
-    }
-  }, [navigate]);
-  return null;
-}
+const accountUnavailable = (
+  <main className="p-8">
+    <h1>Account services are unavailable</h1>
+    <a href={basename}>Back to portfolio</a>
+  </main>
+);
 
+const routes = (
+  <BrowserRouter basename={basename}>
+    {import.meta.env.DEV && <RouteSyncer />}
+    <Suspense fallback={<RouteLoading />}>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/resume" element={<ResumePage />} />
+        <Route path="/projects/:id" element={<CaseStudy />} />
+        <Route
+          path="/auth"
+          element={
+            convex ? (
+              <AuthPage redirectAfterAuth="/dashboard" />
+            ) : (
+              accountUnavailable
+            )
+          }
+        />
+        <Route
+          path="/dashboard"
+          element={
+            convex ? (
+              <RequireAuth>
+                <Dashboard />
+              </RequireAuth>
+            ) : (
+              accountUnavailable
+            )
+          }
+        />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+    <Toaster />
+  </BrowserRouter>
+);
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RootErrorBoundary>
-      <ToolbarErrorBoundary>
-        <VlyToolbar />
-      </ToolbarErrorBoundary>
-      <ConvexAuthProvider client={convex}>
-        <BrowserRouter>
-          <RouteSyncer />
-          <RestoreGhPagesPath />
-          <Suspense fallback={<RouteLoading />}>
-            <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route
-                path="/auth"
-                element={<AuthPage redirectAfterAuth="/dashboard" />}
-              />
-              <Route
-                path="/dashboard"
-                element={
-                  <RequireAuth>
-                    <Dashboard />
-                  </RequireAuth>
-                }
-              />
-              <Route path="/resume" element={<ResumePage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
-        <Toaster />
-      </ConvexAuthProvider>
+      {import.meta.env.DEV && (
+        <ToolbarErrorBoundary>
+          <VlyToolbar />
+        </ToolbarErrorBoundary>
+      )}
+      {convex ? (
+        <ConvexAuthProvider client={convex}>{routes}</ConvexAuthProvider>
+      ) : (
+        routes
+      )}
     </RootErrorBoundary>
   </StrictMode>,
 );

@@ -1,472 +1,637 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  Bot,
-  Braces,
-  Brain,
-  Code2,
-  Container,
-  Database,
-  Eye,
-  FileSearch,
-  FileText,
-  GitBranch,
-  Handshake,
-  Layers,
-  LineChart,
-  Link2,
-  MessageSquareText,
-  MonitorPlay,
-  Network,
-  PenTool,
-  Rocket,
-  Server,
-  Sparkles,
-  Terminal,
-  TrendingUp,
-  Video,
-  Workflow,
-  Zap,
-} from "lucide-react";
-
-/* ============================================================================
- * PROFILE — edit these values to personalize the portfolio
- * ========================================================================== */
 export const PROFILE = {
   name: "Ashutosh Sharma",
-  firstName: "Ashutosh",
+  role: "AI/ML Engineer",
   initials: "AS",
-  roles: [
-    "AI Engineer",
-    "Machine Learning Engineer",
-    "Generative AI Developer",
-  ],
   location: "Mumbai, India",
-  tagline:
-    "I build autonomous AI agents, RAG systems and production-grade ML applications — turning research into systems that actually ship.",
   email: "imashutosh156@gmail.com",
   github: "https://github.com/Apshaxma",
   linkedin: "https://www.linkedin.com/in/ashutosh-sharma-339074368/",
-  resumePath: "/resume",
-  githubUsername: "Apshaxma",
+  website: "https://apshaxma.github.io/portfolio/",
+  availability: "Open to full-time opportunities",
+  targets: "AI/ML, Machine Learning, Applied AI and Generative AI engineering",
   education: {
-    degree: "B.Sc. Artificial Intelligence & Machine Learning",
+    degree: "B.Sc. in Artificial Intelligence and Machine Learning",
     school: "Tata Institute of Social Sciences (TISS)",
-    city: "Mumbai, India",
-    years: "2022 — 2026",
+    years: "2023–2026",
   },
 } as const;
 
 export const NAV_LINKS = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "github", label: "GitHub" },
+  { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
-export const HERO_STATS = [
-  { value: "10+", label: "AI projects shipped" },
-  { value: "15+", label: "LLM tools mastered" },
-  { value: "100%", label: "Powered by curiosity" },
-] as const;
-
-/* ============================================================================
- * SKILLS
- * ========================================================================== */
-export type Skill = {
-  name: string;
-  level: number;
-  icon: LucideIcon;
-  blurb: string;
-};
-
-export type SkillGroup = {
-  id: string;
-  label: string;
-  icon: LucideIcon;
-  skills: Skill[];
-};
-
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    id: "programming",
-    label: "Programming & Systems",
-    icon: Code2,
-    skills: [
-      { name: "Python", level: 95, icon: Code2, blurb: "Primary language — data, AI & backend" },
-      { name: "C++", level: 88, icon: Braces, blurb: "Systems programming & performance" },
-      { name: "C", level: 85, icon: Braces, blurb: "Core language fundamentals" },
-      { name: "SQL", level: 82, icon: Database, blurb: "Querying & data pipelines" },
-      { name: "Git", level: 90, icon: GitBranch, blurb: "Version control & collaboration" },
-      { name: "Linux", level: 86, icon: Terminal, blurb: "Daily driver — shell & tooling" },
-      { name: "Docker", level: 80, icon: Container, blurb: "Containerized AI services" },
-    ],
-  },
-  {
-    id: "ml",
-    label: "Machine Learning",
-    icon: Brain,
-    skills: [
-      { name: "Deep Learning", level: 85, icon: Brain, blurb: "NNs, transformers, training" },
-      { name: "NLP", level: 88, icon: MessageSquareText, blurb: "Text processing & understanding" },
-      { name: "Computer Vision", level: 75, icon: Eye, blurb: "Image models & pipelines" },
-    ],
-  },
-  {
-    id: "genai",
-    label: "Generative AI & Agents",
-    icon: Sparkles,
-    skills: [
-      { name: "LangGraph", level: 90, icon: Workflow, blurb: "Stateful multi-agent graphs" },
-      { name: "LangChain", level: 92, icon: Link2, blurb: "LLM application framework" },
-      { name: "RAG", level: 90, icon: FileSearch, blurb: "Retrieval-augmented generation" },
-      { name: "Vector Databases", level: 88, icon: Layers, blurb: "FAISS & semantic search" },
-      { name: "LLMs", level: 92, icon: Sparkles, blurb: "Gemini, OpenAI & open models" },
-      { name: "Prompt Engineering", level: 95, icon: PenTool, blurb: "Systems-level prompt design" },
-      { name: "Agentic AI", level: 90, icon: Bot, blurb: "Tool use, planning & memory" },
-    ],
-  },
-  {
-    id: "engineering",
-    label: "Engineering & Deployment",
-    icon: Rocket,
-    skills: [
-      { name: "FastAPI", level: 88, icon: Zap, blurb: "High-performance API services" },
-      { name: "Streamlit", level: 92, icon: MonitorPlay, blurb: "Rapid AI app frontends" },
-      { name: "REST APIs", level: 90, icon: Server, blurb: "Designing & consuming APIs" },
-      { name: "Deployment", level: 82, icon: Rocket, blurb: "Shipping ML to production" },
-    ],
-  },
-];
-
-/* ============================================================================
- * PROJECTS
- * ========================================================================== */
-export type ProjectCategory = "agents" | "rag" | "ml";
+type Evidence = { label: string; value: string };
+type Node = { title: string; detail: string };
 
 export type Project = {
   id: string;
   title: string;
-  tagline: string;
-  description: string;
-  category: ProjectCategory;
-  categoryLabel: string;
+  field: string;
+  group: "featured" | "research";
+  summary: string;
+  problem: string;
+  github: string;
+  revision: string;
+  screenshot: { path: string; alt: string; width: number; height: number };
   stack: string[];
-  github?: string;
-  demo?: string;
-  metrics: { label: string; value: string }[];
-  gradient: string;
-  icon: LucideIcon;
-  featured?: boolean;
+  highlights: string[];
+  results: Evidence[];
+  objectives: string[];
+  architecture: Node[];
+  decisions: string;
+  challenge: string;
+  evaluation: string;
+  testing: string;
+  limitations: string;
+  next: string;
+  demo?: { commands: string; instructions: string; source: string };
+  sources: { label: string; path: string }[];
 };
-
-export const PROJECT_CATEGORIES: { id: ProjectCategory | "all"; label: string }[] =
-  [
-    { id: "all", label: "All" },
-    { id: "agents", label: "AI Agents" },
-    { id: "rag", label: "RAG & Search" },
-    { id: "ml", label: "ML & Analytics" },
-  ];
 
 export const PROJECTS: Project[] = [
   {
-    id: "deep-research-ai",
-    title: "Deep Research AI",
-    tagline: "Multi-agent deep research assistant",
-    description:
-      "An autonomous dual-agent research system built with LangGraph that searches the live web via Tavily and drafts structured, citation-ready reports with Gemini. Deployed on Streamlit.",
-    category: "agents",
-    categoryLabel: "AI Agents",
-    stack: ["LangGraph", "LangChain", "Gemini", "Tavily", "Python", "Streamlit"],
-    github: "https://github.com/Apshaxma/deep_research_ai",
-    demo: "https://deepresearchai-01.streamlit.app/",
-    metrics: [
-      { label: "Agents", value: "2+" },
-      { label: "Sources", value: "Live web" },
-      { label: "Deploy", value: "Streamlit" },
-    ],
-    gradient: "from-[#00f5d4]/25 via-[#4f6bff]/15 to-transparent",
-    icon: Bot,
-    featured: true,
-  },
-  {
-    id: "tripmind-ai",
-    title: "TripMind AI",
-    tagline: "Agentic AI travel planner",
-    description:
-      "A multi-tool LangGraph travel agent that routes between weather, live destination search, itinerary planning and budget estimation — with persistent session memory.",
-    category: "agents",
-    categoryLabel: "AI Agents",
-    stack: ["LangGraph", "FastAPI", "Gemini", "OpenWeather", "Tavily"],
-    github: "https://github.com/Apshaxma/tripmind_ai",
-    metrics: [
-      { label: "Tools", value: "4" },
-      { label: "Workflow", value: "Multi-agent" },
-      { label: "Memory", value: "Yes" },
-    ],
-    gradient: "from-[#7b61ff]/25 via-[#00f5d4]/10 to-transparent",
-    icon: Workflow,
-    featured: true,
-  },
-  {
     id: "agentic-ai-system",
     title: "Agentic AI System",
-    tagline: "Production agent orchestration engine",
-    description:
-      "A production-ready agentic AI system built with FastAPI and AsyncIO that manually orchestrates specialized agents — decomposing complex tasks, running dependency-aware pipelines, streaming real-time progress and recovering from failures without black-box agent frameworks.",
-    category: "agents",
-    categoryLabel: "AI Agents",
-    stack: ["FastAPI", "AsyncIO", "Python", "Multi-Agent", "Ollama"],
+    field: "Agent orchestration",
+    group: "featured",
+    summary:
+      "A framework-independent Python engine for running and recovering agent workflows.",
+    problem:
+      "Independent tasks should overlap, while dependencies, retries and approvals remain inspectable.",
     github: "https://github.com/Apshaxma/agentic-ai-system",
-    metrics: [
-      { label: "Orchestration", value: "Manual" },
-      { label: "Progress", value: "Real-time" },
-      { label: "Failures", value: "Self-recovering" },
+    revision: "99c5789dede611ecc1d96db4470d7f172bfe318d",
+    screenshot: {
+      path: "docs/assets/dag-execution.png",
+      width: 1440,
+      height: 1050,
+      alt: "Agentic AI System dashboard showing parallel tasks, downstream dependencies and the running execution trace",
+    },
+    stack: ["Python", "asyncio", "FastAPI", "SQLite", "SSE", "Docker"],
+    highlights: [
+      "Validated DAGs with bounded concurrent attempts",
+      "Persistent checkpoints and real-time SSE replay",
+      "Human approval gates and failure recovery",
     ],
-    gradient: "from-[#22d3ee]/20 via-[#4f6bff]/12 to-transparent",
-    icon: Network,
+    results: [
+      { value: "63 tests", label: "On Python 3.12, 3.13 and 3.14" },
+      { value: "97.69%", label: "Combined coverage on Python 3.12" },
+      { value: "3.42×", label: "Synthetic I/O speedup at four vs. one slot" },
+      {
+        value: "96 runs",
+        label:
+          "480 tasks across six load waves, with zero duplicate attempts observed",
+      },
+    ],
+    objectives: [
+      "Make dependency ordering and attempt limits explicit.",
+      "Expose state changes to the operator and recover interrupted work.",
+    ],
+    architecture: [
+      {
+        title: "Task input",
+        detail:
+          "Select a trusted workflow template and validate its parameters.",
+      },
+      {
+        title: "DAG planner",
+        detail: "Validate dependencies and instantiate the task graph.",
+      },
+      {
+        title: "Scheduler",
+        detail: "Admit ready tasks into bounded asyncio attempt slots.",
+      },
+      {
+        title: "Execution and checkpoints",
+        detail:
+          "Journal task transitions in SQLite. SSE streams and replays persisted events.",
+      },
+      {
+        title: "Approval or retry",
+        detail:
+          "A gated export waits without a slot. Interrupted or retryable attempts re-enter scheduling under policy.",
+      },
+      {
+        title: "Final output",
+        detail:
+          "Dependent tasks join evidence and the run records its terminal outcome.",
+      },
+    ],
+    decisions:
+      "Trusted Python templates and asyncio make scheduler behavior inspectable. SQLite preserves run state and event order. FastAPI exposes HTTP operations and SSE lets the browser observe changes without polling.",
+    challenge:
+      "A waiting approval or backoff must release its attempt slot. The journal persists retry deadlines and operator decisions so a restarted process can recover the run.",
+    evaluation:
+      "Nine paired measurements followed warm-up on a synthetic DAG with sixteen 40 ms waits and one join. Median elapsed time fell from 791.812 ms to 231.648 ms. The separate load harness submitted six waves of sixteen runs, each with four roots and a join, and recorded six excess submissions rejected.",
+    testing:
+      "Unit and regression tests cover graph validation, providers, evidence and failure transitions. HTTP integration covers approval and SSE. Browser and process tests exercise approval and abrupt server restart. Branch-only coverage was 94.78% in the Python 3.12 audit.",
+    limitations:
+      "Single-operator local prototype. The speedup measures cooperative simulated I/O. The native Ollama holdout completed only 2/10 answers under the audit’s strict grading.",
+    next: "Evaluate answer selection on independently labeled workflows and benchmark scheduler behavior with additional workload mixes.",
+    demo: {
+      commands:
+        "uv sync --locked --python 3.12\nuv run --locked uvicorn app:app --host 127.0.0.1 --port 8000 --timeout-graceful-shutdown 5",
+      instructions:
+        "Open localhost:8000. Run an offline workflow and inspect the graph, event stream and approval gate.",
+      source: "docs/DEMO_GUIDE.md",
+    },
+    sources: [
+      { label: "Independent audit", path: "docs/INDEPENDENT_AUDIT.md" },
+      {
+        label: "Paired benchmark samples",
+        path: "docs/evidence/independent/revised-scheduler.json",
+      },
+      {
+        label: "Load-test record",
+        path: "docs/evidence/independent/load.json",
+      },
+      { label: "Load harness", path: "benchmarks/load.py" },
+    ],
   },
   {
-    id: "negotioai",
-    title: "NegotiAI",
-    tagline: "AI-powered negotiation training",
-    description:
-      "An AI-powered negotiation training system that runs practice scenarios and delivers personalized, actionable feedback on each exchange — helping users sharpen real-world negotiation skills.",
-    category: "agents",
-    categoryLabel: "AI Agents",
-    stack: ["Python", "LLM", "FastAPI", "Prompt Engineering"],
-    github: "https://github.com/Apshaxma/negotioai",
-    metrics: [
-      { label: "Mode", value: "Practice" },
-      { label: "Feedback", value: "Personalized" },
-      { label: "Stack", value: "LLM-powered" },
+    id: "aerocast-ai",
+    title: "AeroCast AI",
+    field: "Time-series forecasting",
+    group: "featured",
+    summary:
+      "A reproducible next-day air-quality forecasting study with an inference API and dashboard.",
+    problem:
+      "A credible historical AQI forecast needs chronological validation, a strong baseline and calibrated uncertainty.",
+    github: "https://github.com/Apshaxma/Aerocast_ai",
+    revision: "77d221a61ec3de09f63ce8e5471f20aa020c396e",
+    screenshot: {
+      path: "docs/figures/dashboard.png",
+      width: 1400,
+      height: 1140,
+      alt: "AeroCast dashboard showing a historical Mumbai forecast and its prediction interval",
+    },
+    stack: ["Python", "scikit-learn", "FastAPI", "Docker"],
+    highlights: [
+      "Expanding time splits and causal lag features",
+      "Persistence beat random forest on validation MAE",
+      "Prediction intervals with separate peak-event scoring",
     ],
-    gradient: "from-[#fb923c]/20 via-[#f43f5e]/10 to-transparent",
-    icon: Handshake,
+    results: [
+      {
+        value: "15.67 vs. 15.86",
+        label: "Validation MAE, persistence vs. random forest",
+      },
+      { value: "15.12 AQI", label: "Held-out MAE on 727 city-days" },
+      {
+        value: "92.6%",
+        label: "Overall coverage of nominal 90% prediction intervals",
+      },
+      { value: "62.9%", label: "Interval coverage on observed AQI above 200" },
+    ],
+    objectives: [
+      "Compare forecasting candidates under a declared metric.",
+      "Publish reproducible, versioned forecasts and report interval behavior.",
+    ],
+    architecture: [
+      {
+        title: "Historical data",
+        detail: "Verify the archive checksum and schema.",
+      },
+      {
+        title: "Daily feature pipeline",
+        detail:
+          "Reindex city calendars and construct causal lag and rolling features.",
+      },
+      {
+        title: "Model selection",
+        detail:
+          "Score candidates with expanding temporal folds and select on MAE.",
+      },
+      {
+        title: "Calibration and test",
+        detail:
+          "Calibrate separately, score the frozen test block and record a versioned run.",
+      },
+      {
+        title: "Serving",
+        detail:
+          "FastAPI and the dashboard consume eligible issuance features and the active run.",
+      },
+    ],
+    decisions:
+      "A reproducible CLI prepares data and trains scikit-learn candidates. A local run registry records provenance. FastAPI uses the same forecast contract as the dashboard, and Docker packages inference.",
+    challenge:
+      "Missing dates can turn a row shift into a mislabeled horizon. Daily calendar alignment and fold-local preprocessing guard against look-ahead and incorrect day alignment.",
+    evaluation:
+      "On 1,778 validation forecasts, persistence had 0.19 points lower MAE than the random forest, so the prespecified criterion selected persistence. The paired difference interval spans zero. The final test block and unseen-city Chennai check were scored separately.",
+    testing:
+      "The repository supplies pytest, typing and reproducibility checks, plus an independent replay that reproduced forecast records byte for byte.",
+    limitations:
+      "Historical archive ending July 2020, one daily horizon and uneven monitoring. High-pollution days were materially undercovered. The study serves historical demonstrations.",
+    next: "Evaluate a newer archive with publication vintages and test interval calibration on severe pollution episodes.",
+    demo: {
+      commands:
+        "uv sync --locked\nuv run aerocast download\nuv run aerocast validate\nuv run aerocast train\nuv run aerocast dashboard",
+      instructions:
+        "Use Python 3.12 and uv. Acquire the data through the documented workflow, then open localhost:8000 and browse a historical issuance.",
+      source: "docs/DEMO_GUIDE.md",
+    },
+    sources: [
+      { label: "Evaluation report", path: "docs/EVALUATION_REPORT.md" },
+      { label: "Experiment protocol", path: "docs/UPGRADE_PLAN.md" },
+      { label: "Recorded experiment", path: "docs/experiment.json" },
+    ],
   },
   {
-    id: "rag-csv-chatbot",
-    title: "RAG CSV Chatbot",
-    tagline: "Chat with your CSV files",
-    description:
-      "Upload a CSV and ask questions in plain English. Uses FAISS embeddings and semantic search over chunked rows to return grounded, source-aware answers. Built for a client.",
-    category: "rag",
-    categoryLabel: "RAG & Search",
-    stack: ["FAISS", "Embeddings", "Python", "Streamlit", "RAG"],
-    github: "https://github.com/Apshaxma/rag-chatbot-for--csv",
-    metrics: [
-      { label: "Retrieval", value: "FAISS" },
-      { label: "Search", value: "Semantic" },
-      { label: "UI", value: "Streamlit" },
+    id: "folio",
+    title: "Folio — Document Intelligence",
+    field: "Retrieval-augmented generation",
+    group: "featured",
+    summary:
+      "A local-first document workspace that links answers to the passages they quote.",
+    problem:
+      "Document search and question answering need traceable evidence and a way to inspect where retrieval breaks down.",
+    github: "https://github.com/Apshaxma/folio",
+    revision: "7ab901823e3dfd09d32df60d83e8719bef49af39",
+    screenshot: {
+      path: "docs/assets/reading-room.png",
+      width: 1420,
+      height: 1050,
+      alt: "Folio reading room with a document answer, citation and source passage",
+    },
+    stack: ["Python", "FastAPI", "SQLite", "BM25", "MiniLM", "TinyBERT"],
+    highlights: [
+      "Persistent ingestion with collection-scoped SQLite storage",
+      "Dense and BM25 search combined with Reciprocal Rank Fusion",
+      "Cross-encoder reranking and source-linked answers",
     ],
-    gradient: "from-[#f0abfc]/20 via-[#7b61ff]/15 to-transparent",
-    icon: FileSearch,
+    results: [
+      {
+        value: "37 tests",
+        label: "Local suite passed, 91% statement coverage",
+      },
+      {
+        value: "1.000",
+        label: "Dense workshop Recall@3 on the labeled corpus",
+      },
+      { value: "6/13", label: "Dense workshop answer passes" },
+      { value: "1/4", label: "Workshop unknowns correctly abstained" },
+    ],
+    objectives: [
+      "Persist document ingestion and make selected passages inspectable.",
+      "Compare retrieval methods separately from answer quality.",
+    ],
+    architecture: [
+      {
+        title: "Upload and ingest",
+        detail:
+          "Parse, chunk and queue local documents. Persist documents, jobs and chunks in SQLite.",
+      },
+      {
+        title: "Rank evidence",
+        detail:
+          "Search a scoped collection with dense or BM25 ranking. Hybrid mode fuses both rank lists.",
+      },
+      {
+        title: "Optional rerank",
+        detail: "Apply a TinyBERT cross-encoder to the hybrid candidate set.",
+      },
+      {
+        title: "Answer and cite",
+        detail:
+          "The offline selector returns quoted evidence, with abstention or retrieval-only responses where applicable.",
+      },
+    ],
+    decisions:
+      "The default demo uses deterministic local retrieval without model downloads. Learned comparisons use pinned MiniLM and TinyBERT on CPU. FastAPI separates ingestion, retrieval and answer endpoints.",
+    challenge:
+      "A retriever can surface the correct document while the answerer selects a nearby but irrelevant sentence. Evaluation grades ranking, answer content and abstention separately.",
+    evaluation:
+      "The original field-manual corpus had 29 questions and overlapping development facts. A frozen workshop set added 13 questions and eight documents. Workshop dense nDCG@3 was 1.000, versus 0.959 for hybrid and reranked. The workshop grader required every marked source sentence and rejected extra claims.",
+    testing:
+      "Offline ingestion, retrieval and provider-failure regressions run with pytest. Hosted adapter behavior is covered with test doubles.",
+    limitations:
+      "Small corpora, with development overlap on the field-manual set. A traceable citation can still quote the wrong fact. The workshop abstention rate was 1/4 on unknown questions.",
+    next: "Expand unseen document collections and evaluate abstention and passage selection under stricter held-out labeling.",
+    demo: {
+      commands:
+        "uv sync --frozen --no-dev\nuv run --no-sync python -m app.cli demo\nuv run --no-sync uvicorn app.main:app --host 127.0.0.1 --no-access-log",
+      instructions:
+        "Open localhost:8000. Try a question in the seeded reading room, then open its cited source.",
+      source: "README.md",
+    },
+    sources: [
+      { label: "Independent audit", path: "docs/INDEPENDENT_AUDIT.md" },
+      {
+        label: "Measured retrieval results",
+        path: "README.md#measured-results",
+      },
+      { label: "Release decision", path: "docs/RELEASE_READINESS.md" },
+    ],
   },
   {
-    id: "pdf-rag-assistant",
-    title: "RAG QA System",
-    tagline: "Document-grounded question answering",
-    description:
-      "A RAG question-answering system that grounds every answer in your own documents — retrieval over embedded chunks with source-backed responses. The foundation for document chat.",
-    category: "rag",
-    categoryLabel: "RAG & Search",
-    stack: ["FAISS", "LangChain", "Gemini", "Python", "RAG"],
-    github: "https://github.com/Apshaxma/rag-qa-system",
-    metrics: [
-      { label: "Chunking", value: "Smart" },
-      { label: "Search", value: "Semantic" },
-      { label: "Answers", value: "Grounded" },
-    ],
-    gradient: "from-[#38bdf8]/20 via-[#4f6bff]/12 to-transparent",
-    icon: FileText,
-  },
-  {
-    id: "videoiq-summarizer",
+    id: "videoiq",
     title: "VideoIQ Summarizer",
-    tagline: "Long videos → instant summaries",
-    description:
-      "Transcribes long-form videos with Whisper and distills them into structured summaries, timestamped takeaways and key quotes — plus grounded Q&A over the transcript using chunked retrieval.",
-    category: "rag",
-    categoryLabel: "RAG & Search",
-    stack: ["Whisper", "Gemini", "Embeddings", "RAG", "Streamlit"],
+    field: "Multimodal evidence retrieval",
+    group: "featured",
+    summary:
+      "A local video workspace for finding timestamped speech, screen text and sampled frames.",
+    problem:
+      "Searchable transcripts omit on-screen evidence, and summary citations must lead back to a real time range.",
     github: "https://github.com/Apshaxma/videoiq-summarizer",
-    metrics: [
-      { label: "Input", value: "1hr+ video" },
-      { label: "Output", value: "2-min brief" },
-      { label: "Extras", value: "Timestamps + Q&A" },
+    revision: "e2e89996dc8151a20bd43a2e7cc86a7b1dce3138",
+    screenshot: {
+      path: "docs/media/workspace.png",
+      width: 1360,
+      height: 1220,
+      alt: "VideoIQ workspace showing a cited OCR result beside the source video frame",
+    },
+    stack: ["Python", "FastAPI", "Whisper", "Tesseract", "FFmpeg", "CLIP"],
+    highlights: [
+      "Optional local Whisper and imported timestamped captions",
+      "OCR, semantic search and exploratory CLIP frame retrieval",
+      "Extractive answers with playable citations",
     ],
-    gradient: "from-[#a78bfa]/25 via-[#7b61ff]/12 to-transparent",
-    icon: Video,
+    results: [
+      {
+        value: "26/40",
+        label:
+          "Original synthetic tasks with all required evidence in the top five using transcript + OCR",
+      },
+      {
+        value: "10/20",
+        label:
+          "Fresh synthetic retrieval tasks completed by default transcript + OCR",
+      },
+      {
+        value: "13/20",
+        label: "Fresh extractive answers with all required evidence",
+      },
+      {
+        value: "32/32",
+        label: "Fresh citations resolved, with 20 matching required targets",
+      },
+    ],
+    objectives: [
+      "Unify speech, OCR and frames on a shared timeline.",
+      "Measure retrieval, answer support and citation resolution separately.",
+    ],
+    architecture: [
+      {
+        title: "Media input",
+        detail: "Accept a local clip and optional caption file.",
+      },
+      {
+        title: "Extract evidence",
+        detail:
+          "Use FFmpeg, imported timestamps or optional Whisper, and OCR over sampled frames.",
+      },
+      {
+        title: "Index and retrieve",
+        detail:
+          "Rank time-aligned evidence. Optional CLIP and temporal expansion add exploratory candidates.",
+      },
+      {
+        title: "Inspect citations",
+        detail:
+          "Validate citation targets and seek directly to the cited interval in the player.",
+      },
+    ],
+    decisions:
+      "Imported captions and local OCR keep the default demo credential-free. Optional pinned speech and vision models expand modalities. Extractive answers keep evidence available for playback.",
+    challenge:
+      "Temporal expansion improves recall but can add irrelevant results. On the fresh challenge, the CLIP-plus-expansion configuration reached 19/20 complete retrieval tasks at 27.4% evidence precision.",
+    evaluation:
+      "Compare transcript-only, transcript plus OCR, temporal expansion and CLIP on labeled synthetic tasks. Original top-five recovery moved from 6/40 for transcript alone to 26/40 with OCR. The fresh run also separates citation resolution from matches to required targets.",
+    testing:
+      "The repository’s pytest suite checks indexing, time ranges, citations and API behavior. The submitted audit reports 25 tests and 90% statement coverage for that candidate.",
+    limitations:
+      "Every evaluated video corpus was synthetic. Natural-media generalization and visual appearance reasoning remain unverified. The original corpus included only two main visual shots per video.",
+    next: "Test longer natural videos with independently labeled moments and tune expansion against both recall and precision.",
+    demo: {
+      commands:
+        "uv sync --locked --python 3.12\nuv run --locked python -m evaluation.fixtures\nuv run --locked uvicorn videoiq.api:app --host 127.0.0.1 --port 8000",
+      instructions:
+        "Install FFmpeg, FFprobe, Tesseract English and DejaVu Sans Bold on Linux. In localhost:8000, upload the generated orbital clip and optional transcript, then search for the NIGHT slide text.",
+      source: "README.md#run-the-credential-free-demo",
+    },
+    sources: [
+      { label: "Evaluation report", path: "docs/EVALUATION_REPORT.md" },
+      { label: "Independent audit", path: "docs/INDEPENDENT_AUDIT.md" },
+    ],
   },
   {
-    id: "image-caption-studio",
-    title: "Image Caption Studio",
-    tagline: "Multimodal image understanding",
-    description:
-      "A multimodal pipeline that generates rich captions, detects scenes and extracts structured details from images using Gemini Vision — with Tesseract-assisted OCR for on-image text.",
-    category: "ml",
-    categoryLabel: "ML & Analytics",
-    stack: ["Python", "Gemini Vision", "Tesseract OCR", "Streamlit"],
-    github: "https://github.com/Apshaxma/image-caption-studio",
-    metrics: [
-      { label: "Models", value: "2+ vision" },
-      { label: "Tasks", value: "Caption + OCR" },
-      { label: "Latency", value: "< 2s" },
+    id: "veritas-ai",
+    title: "Veritas AI",
+    field: "Evidence-grounded research",
+    group: "research",
+    summary:
+      "A supervised LangGraph research prototype with plan approval and passage-level traceability.",
+    problem:
+      "A research finding needs a verified source and must answer the actual question, including its conditions.",
+    github: "https://github.com/Apshaxma/Veritas_ai",
+    revision: "7cc5a7a718b0d22db9d38db5c762df3f27cc2398",
+    screenshot: {
+      path: "assets/workspace.png",
+      width: 1360,
+      height: 900,
+      alt: "Veritas workspace showing the research question, plan and approval controls",
+    },
+    stack: ["Python", "LangGraph", "FastAPI", "SQLite"],
+    highlights: [
+      "Operator-approved plans and bounded search budgets",
+      "Structured finding extraction with claim-level citations",
+      "Evidence verification and contradiction reporting",
     ],
-    gradient: "from-[#34d399]/20 via-[#00f5d4]/10 to-transparent",
-    icon: Eye,
+    results: [
+      { value: "32 tests", label: "Local suite passed" },
+      {
+        value: "7/16",
+        label:
+          "Complete answers on the repaired frozen challenge, up from 4/16",
+      },
+      {
+        value: "12/12",
+        label: "Repaired citations resolved, with 8/12 findings relevant",
+      },
+    ],
+    objectives: [
+      "Make research plans reviewable before execution.",
+      "Separate passage-level verification from relevance and completeness.",
+    ],
+    architecture: [
+      {
+        title: "Plan and approve",
+        detail: "Review the question and approve a bounded search plan.",
+      },
+      {
+        title: "Retrieve and extract",
+        detail:
+          "LangGraph searches, deduplicates and extracts evidence. SQLite persists the checkpoint and budget.",
+      },
+      {
+        title: "Verify and report",
+        detail:
+          "Resolve passages and offsets, group contradictions and check report citations.",
+      },
+    ],
+    decisions:
+      "LangGraph expresses the bounded workflow. The credential-free demonstration uses captured catalog data and labeled synthetic evidence.",
+    challenge:
+      "A citation can resolve correctly while the reported quantity or conditions answer a different question. The challenge scores evidence and answer relevance separately.",
+    evaluation:
+      "The separately frozen 16-question challenge measured complete answers, relevant findings and passage recovery. The repaired run recovered 8/21 required passages, unchanged from the submitted run.",
+    testing:
+      "Offline workflow, retrieval, provider and API regression tests accompany the frozen benchmark and Docker smoke check.",
+    limitations:
+      "Supervised, single-worker local prototype. Independent human adjudication and hosted live-web retrieval remain unverified.",
+    next: "Add independently adjudicated cases and improve evidence coverage on questions with tightly scoped conditions.",
+    demo: {
+      commands: "uv sync --frozen\nuv run --frozen python main.py",
+      instructions:
+        "Open localhost:8000, approve the prefilled research plan and follow a citation in the resulting report.",
+      source: "docs/DEMO_GUIDE.md",
+    },
+    sources: [
+      { label: "State graph", path: "docs/ARCHITECTURE.md" },
+      { label: "Independent audit", path: "docs/INDEPENDENT_AUDIT.md" },
+      { label: "Case-level evidence", path: "docs/audit-data/repaired.json" },
+    ],
   },
   {
-    id: "stockpulse-ai",
-    title: "StockPulse AI",
-    tagline: "Automated trading & trend analytics",
-    description:
-      "An automated trading bot that analyzes market data and executes trades programmatically — with trend forecasting, signal generation and backtesting built in.",
-    category: "ml",
-    categoryLabel: "ML & Analytics",
-    stack: ["Python", "Pandas", "TensorFlow", "yfinance", "Streamlit"],
-    github: "https://github.com/Apshaxma/trading_bot",
-    metrics: [
-      { label: "Trading", value: "Automated" },
-      { label: "Forecast", value: "Trend ML" },
-      { label: "Validation", value: "Backtested" },
+    id: "bharatvoice-ai",
+    title: "BharatVoice AI",
+    field: "Speech engineering",
+    group: "research",
+    summary:
+      "A supervised multilingual speech prototype with local recognition, editing and approval flows.",
+    problem:
+      "Speech-driven actions need a transcript review step and explicit approval before simulated transactions.",
+    github: "https://github.com/Apshaxma/bharatvoice-ai",
+    revision: "ca8e0bb9f69ac9f687a8bde4742b76fc2c5c7910",
+    screenshot: {
+      path: "docs/screenshots/transcript.png",
+      width: 1280,
+      height: 720,
+      alt: "BharatVoice local workspace showing the transcript review and editing interface",
+    },
+    stack: ["Python", "TypeScript", "React", "Bun", "faster-whisper", "Convex"],
+    highlights: [
+      "Local Whisper tiny INT8 inference on completed utterances",
+      "Editable transcripts before conversational tool execution",
+      "Explicit approval for simulated transactions",
     ],
-    gradient: "from-[#f59e0b]/20 via-[#fbbf24]/10 to-transparent",
-    icon: TrendingUp,
-  },
-  {
-    id: "aqi-prediction",
-    title: "AQI Prediction",
-    tagline: "Machine learning for air quality",
-    description:
-      "A machine learning application that predicts the Air Quality Index from environmental features — feature engineering, model training and evaluation end to end.",
-    category: "ml",
-    categoryLabel: "ML & Analytics",
-    stack: ["Python", "Pandas", "Scikit-learn", "ML"],
-    github: "https://github.com/Apshaxma/AQI_PREDICTION_app",
-    metrics: [
-      { label: "Type", value: "Regression" },
-      { label: "Target", value: "AQI" },
-      { label: "Pipeline", value: "End-to-end" },
+    results: [
+      {
+        value: "148.01%",
+        label: "Pooled WER on the submitted 80-recording model-selection set",
+      },
+      { value: "166.24%", label: "Pooled WER on 28 reserved human recordings" },
+      {
+        value: "11/12",
+        label:
+          "Separate text-only scripts passed intent and grounded completion checks",
+      },
     ],
-    gradient: "from-[#fbbf24]/20 via-[#f0abfc]/10 to-transparent",
-    icon: LineChart,
+    objectives: [
+      "Measure local ASR on human audio and make transcription errors correctable.",
+      "Require explicit approval for simulated transactional actions.",
+    ],
+    architecture: [
+      {
+        title: "Capture audio",
+        detail: "Process a completed utterance in the loopback speech service.",
+      },
+      {
+        title: "Transcribe locally",
+        detail:
+          "Whisper tiny INT8 decodes the speech and returns an editable draft.",
+      },
+      {
+        title: "Review and submit",
+        detail:
+          "The operator corrects and submits the transcript for conversational tool routing.",
+      },
+      {
+        title: "Confirm simulation",
+        detail:
+          "Transactional tools require explicit confirmation before the local simulation completes.",
+      },
+    ],
+    decisions:
+      "Local inference keeps speech processing on the trusted machine. The text-only test path isolates dialogue behavior from recognition errors.",
+    challenge:
+      "Quiet audio and insertion-heavy outputs distorted early ASR results. The repair uses float PCM and bounded gain and keeps review mandatory.",
+    evaluation:
+      "The 28 reserved human clips contained seven each in English, Hindi, Marathi and Tamil. English scored 17.24% WER while the other three exceeded 100%. WER can exceed 100% when insertions accumulate.",
+    testing:
+      "Bun and Python regressions cover dialogue, approval, storage and speech processing. Text-only completion and human-recording ASR are reported separately.",
+    limitations:
+      "Recognition needs close review, especially for Indic languages. Human multilingual voice task completion, live streaming and code-switching accuracy remain unverified.",
+    next: "Expand human evaluation and improve quiet-audio and Indic transcription before widening access.",
+    demo: {
+      commands: "bun install --frozen-lockfile\nbun run dev --strictPort",
+      instructions:
+        "Use the local workspace shown in the repository guide. Try the text simulation or configure the loopback speech service before testing audio.",
+      source: "README.md",
+    },
+    sources: [
+      { label: "Final validation", path: "docs/FINAL_VALIDATION.md" },
+      { label: "ASR error analysis", path: "docs/ASR_ERROR_ANALYSIS.md" },
+    ],
   },
 ];
 
-/* ============================================================================
- * EXPERIENCE & EDUCATION
- * ========================================================================== */
-export type TimelineItem = {
-  period: string;
-  role: string;
-  org: string;
-  description: string;
-  points: string[];
-  icon: LucideIcon;
-};
-
-export const EXPERIENCE: TimelineItem[] = [
+export const SKILL_GROUPS = [
   {
-    period: "2025 — Present",
-    role: "AI/ML Intern",
-    org: "Applied AI · Internship",
-    description:
-      "Working hands-on with LLMs, automation and Python to build AI applications that solve real problems.",
-    points: [
-      "Built LLM-powered automation workflows that cut repetitive manual work",
-      "Developed AI applications with Python, LangChain and REST APIs",
-      "Designed and evaluated prompts, optimizing quality and cost",
-      "Contributed to agentic AI experiments end to end",
+    title: "Programming",
+    skills: ["Python", "SQL / SQLite", "TypeScript", "JavaScript"],
+    projects: ["agentic-ai-system", "bharatvoice-ai"],
+  },
+  {
+    title: "Machine learning",
+    skills: [
+      "scikit-learn",
+      "Feature engineering",
+      "Model evaluation",
+      "Time-series forecasting",
     ],
-    icon: Bot,
+    projects: ["aerocast-ai"],
   },
-];
-
-export const EDUCATION: TimelineItem[] = [
   {
-    period: "2022 — 2026",
-    role: "B.Sc. Artificial Intelligence & Machine Learning",
-    org: "Tata Institute of Social Sciences (TISS), Mumbai",
-    description:
-      "Focused on machine learning, deep learning, NLP and the engineering behind intelligent systems.",
-    points: [
-      "Core coursework in ML, deep learning, NLP and statistics",
-      "Applied projects spanning RAG, agents, forecasting and more",
-      "Built a production-minded portfolio of AI applications",
+    title: "Generative AI",
+    skills: [
+      "Agent orchestration",
+      "RAG",
+      "LangGraph",
+      "Vector search",
+      "Retrieval evaluation",
     ],
-    icon: Brain,
+    projects: ["agentic-ai-system", "folio", "veritas-ai"],
+  },
+  {
+    title: "Speech and vision",
+    skills: [
+      "Whisper inference",
+      "ASR evaluation",
+      "OCR",
+      "Multimodal retrieval",
+    ],
+    projects: ["videoiq", "bharatvoice-ai"],
+  },
+  {
+    title: "Backend and infrastructure",
+    skills: [
+      "FastAPI",
+      "REST",
+      "SSE",
+      "Docker",
+      "Linux",
+      "Git",
+      "pytest",
+      "GitHub Actions",
+    ],
+    projects: ["agentic-ai-system", "aerocast-ai", "videoiq"],
   },
 ];
 
-/* ============================================================================
- * ANIMATED TERMINAL SCRIPT
- * ========================================================================== */
-export const TERMINAL_SCRIPT = [
-  { cmd: "whoami", out: "ashutosh — AI Engineer · Mumbai, IN" },
-  { cmd: "ls ./skills", out: "langchain/  langgraph/  rag/  llms/  fastapi/  streamlit/" },
-  { cmd: "cat education.txt", out: "B.Sc. AI & ML — TISS Mumbai" },
-  { cmd: "python run_agent.py --task deep-research", out: "✓ 2 agents orchestrated · report ready" },
-  { cmd: "git push origin main", out: "→ github.com/Apshaxma" },
-];
-
-/* ============================================================================
- * ASSISTANT KNOWLEDGE BASE (fallback when no LLM key is configured)
- * ========================================================================== */
-export type KnowledgeRule = { keywords: string[]; reply: string };
-
-export const ASSISTANT_KB: KnowledgeRule[] = [
-  {
-    keywords: ["hello", "hi", "hey", "namaste"],
-    reply:
-      "Hey there! 👋 I'm Ashutosh AI — the assistant on Ashutosh's portfolio. Ask me about his projects, skills, experience, or how to reach him!",
-  },
-  {
-    keywords: ["who", "about", "yourself", "ashutosh"],
-    reply:
-      "Ashutosh Sharma is an AI Engineer, ML Engineer and Generative AI Developer based in Mumbai, India. He's studying B.Sc. AI & ML at TISS Mumbai and builds agentic AI systems with LangGraph, LangChain and modern LLM APIs.",
-  },
-  {
-    keywords: ["project", "built", "work"],
-    reply:
-      "He's shipped 10+ projects. Highlights: 1) Deep Research AI — multi-agent research with a live demo (LangGraph, Gemini, Tavily). 2) TripMind AI — agentic travel planner with memory. 3) Agentic AI System — production FastAPI + AsyncIO orchestration engine. 4) NegotiAI — AI negotiation training with feedback. 5) RAG CSV Chatbot & RAG QA System — chat with data and documents. 6) VideoIQ Summarizer — long videos → timestamped summaries with grounded Q&A. 7) Image Caption Studio — multimodal captions, scenes and OCR. 8) StockPulse AI — automated trading & trend ML. Plus AQI Prediction and more. All in the Projects section — every card links straight to its GitHub repo!",
-  },
-  {
-    keywords: ["stack", "tech", "skill", "tools", "language"],
-    reply:
-      "Core languages: Python, C and C++. AI stack: FastAPI, LangChain, LangGraph, Google Gemini & OpenAI APIs, FAISS, vector databases, RAG, Streamlit, Docker, Git, Linux. Plus deep learning, NLP and computer vision. The Skills section has the full breakdown!",
-  },
-  {
-    keywords: ["experience", "intern", "internship", "job"],
-    reply:
-      "Ashutosh is currently an AI/ML intern working on LLMs, automation and AI applications — building workflows with Python, LangChain and REST APIs. He's open to AI Engineer / ML Engineer / Generative AI roles.",
-  },
-  {
-    keywords: ["education", "college", "degree", "study", "tiss"],
-    reply:
-      "He's pursuing a B.Sc. in Artificial Intelligence & Machine Learning at the Tata Institute of Social Sciences (TISS), Mumbai — with a focus on ML, deep learning, NLP and building production AI systems.",
-  },
-  {
-    keywords: ["contact", "email", "reach", "hire", "recruit"],
-    reply:
-      "You can reach Ashutosh at imashutosh156@gmail.com, through the contact form below, or on GitHub (github.com/Apshaxma) and LinkedIn. He's open to AI roles and interesting collaborations!",
-  },
-  {
-    keywords: ["github", "code", "repo"],
-    reply:
-      "His GitHub is github.com/Apshaxma — where Deep Research AI, TripMind AI, the Agentic AI System, NegotiAI, the RAG systems, VideoIQ Summarizer and Image Caption Studio all live. The GitHub section on this page shows live stats!",
-  },
-  {
-    keywords: ["resume", "cv"],
-    reply:
-      "You can view or download his resume on the /resume page — there's a Resume button in the navbar and hero.",
-  },
-  {
-    keywords: ["thanks", "thank"],
-    reply: "You're welcome! 😄 Anything else about Ashutosh's work you'd like to know?",
-  },
-];
-
-export const ASSISTANT_FALLBACK =
-  "I don't have an answer for that one yet — but Ashutosh would! Drop him a message via the contact form or on LinkedIn.";
+export function evidenceLink(project: Project, path: string) {
+  return `${project.github}/blob/${project.revision}/${path}`;
+}

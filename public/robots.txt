@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apshaxma.github.io/portfolio/sitemap.xml

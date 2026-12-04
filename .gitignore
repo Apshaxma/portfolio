@@ -5,12 +5,10 @@ node_modules/
 dist/
 dist-ssr/
 
-# Environment / secrets — NEVER commit these
-# (.env.production is intentionally NOT ignored: it contains only the public
-#  Convex endpoint URL needed by the GitHub Pages build.)
+# Local environment and credentials
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Logs
 *.log

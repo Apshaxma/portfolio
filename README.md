@@ -1,34 +1,22 @@
-# Apshaxma · Portfolio
+# Ashutosh Sharma | AI/ML Engineering Portfolio
 
-Personal portfolio and résumé site — AI engineer portfolio with projects,
-experience, and an assistant.
-
-Built with **React + TypeScript + Vite + Tailwind CSS + Convex**.
-
-## Live site
-
-https://apshaxma.github.io
+The [portfolio](https://apshaxma.github.io/portfolio/) presents six AI/ML case studies, evidence-based skills, a printable résumé and a portfolio assistant. React, TypeScript, Vite, Tailwind, React Router and Framer Motion power the frontend. Convex supports the optional visitor counter, assistant model and account routes.
 
 ## Development
 
+Use Node 22.18 or later. The build scripts use Node’s [built-in TypeScript support](https://nodejs.org/docs/latest-v22.x/api/typescript.html).
+
 ```bash
-npm install
+npm ci
 npm run dev
-```
-
-## Deploy
-
-Pushing to `main` automatically builds and deploys via GitHub Actions
-(see `.github/workflows/deploy.yml`). No manual steps required.
-
-The production bundle reads `VITE_CONVEX_URL` at build time (baked into the
-workflow); the Convex backend keeps the visitor counter and assistant running.
-
-## Tests
-
-```bash
 npm test
+npm run build
+npm run build:gh
+npm run lint
 ```
 
-Runs `scripts/verify-projects.mjs` — a data-integrity check that every
-portfolio project card links to a real, declared repository.
+The public portfolio and curated assistant answers work without environment variables. If you use Convex locally, set `VITE_CONVEX_URL` in `.env.local`.
+
+`src/portfolio/data.ts` contains the project evidence, source revisions and profile. Each preview image comes from the repository path recorded in its project entry. The resized previews in `public/projects/` contain UI captures. The portfolio distribution contains no project datasets or model weights. Typography uses Latin subsets of Inter and Space Grotesk under their bundled OFL notices.
+
+See [GitHub Pages deployment](DEPLOY.md) for the build and release workflow.
