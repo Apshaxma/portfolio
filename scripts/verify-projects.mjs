@@ -88,6 +88,7 @@ const prompts = [
   ["What are the limitations of his projects?", /single-operator/i],
   ["How can a recruiter contact him?", /imashutosh156@gmail\.com/],
   ["What are his education dates?", /2023–2026/],
+  ["What is his CGPA?", /CGPA of 7\.1/],
   [
     "Does he have professional employment experience?",
     /professional internship experience.*first full-time AI\/ML engineering opportunity/,

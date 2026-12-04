@@ -69,7 +69,8 @@ export function Experience() {
           <div>
             <h3>{PROFILE.education.degree}</h3>
             <p>
-              {PROFILE.education.school} · {PROFILE.education.location}
+              {PROFILE.education.school} · {PROFILE.education.location} · CGPA{" "}
+              {PROFILE.education.cgpa}
             </p>
           </div>
           <p className="education-date">{PROFILE.education.years}</p>

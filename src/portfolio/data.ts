@@ -32,6 +32,7 @@ export const PROFILE = {
     school: "Tata Institute of Social Sciences (TISS)",
     location: "Mumbai",
     years: "2023–2026",
+    cgpa: 7.1,
   },
 } as const;
 
