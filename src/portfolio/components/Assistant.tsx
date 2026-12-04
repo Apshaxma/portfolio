@@ -6,13 +6,13 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const prompts = [
   "What are his strongest projects?",
-  "What roles is he targeting?",
+  "What internships has he completed?",
   "How can I contact him?",
 ];
 const welcome: Message = {
   role: "assistant",
   content:
-    "Ask about Ashutosh’s projects, evaluation results, technical skills or how to get in touch.",
+    "Ask about Ashutosh’s projects, evaluation results, internship experience or how to get in touch.",
 };
 
 export function Assistant() {

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import {
+  INTERNSHIPS,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
   evidenceLink,
+  internshipDates,
 } from "../src/portfolio/data.ts";
 import {
   ASSISTANT_KNOWLEDGE,
@@ -88,20 +90,94 @@ const prompts = [
   ["What are his education dates?", /2023–2026/],
   [
     "Does he have professional employment experience?",
-    /education and project work.*first full-time role/,
+    /professional internship experience.*first full-time AI\/ML engineering opportunity/,
   ],
 ];
+const expectedInternships = [
+  [
+    "ARCAP REIT / Areca Solutions",
+    "AI Applications Intern",
+    "December 2025 – May 2026",
+    "Remote",
+  ],
+  [
+    "Trendalytix.in",
+    "Data Analyst Intern",
+    "December 2024 – December 2025",
+    "Remote",
+  ],
+  [
+    "SoftScribble",
+    "Python Developer Intern",
+    "November 2023 – November 2024",
+    "Byculla, Mumbai",
+  ],
+];
+assert.deepEqual(
+  INTERNSHIPS.map((entry) => [
+    entry.company,
+    entry.title,
+    internshipDates(entry),
+    entry.location,
+  ]),
+  expectedInternships,
+);
+for (const entry of INTERNSHIPS) {
+  assert.equal(entry.type, "Internship");
+  assert.ok(entry.start <= entry.end);
+  assert.equal(entry.responsibilities.length, 3);
+  assert.ok(entry.technologies.includes("Python"));
+}
+prompts.push(
+  [
+    "What internship experience does Ashutosh have?",
+    /ARCAP REIT.*Trendalytix\.in.*SoftScribble/,
+  ],
+  [
+    "Which companies has he worked with?",
+    /ARCAP REIT.*Trendalytix\.in.*SoftScribble/,
+  ],
+  ["What did he do at SoftScribble?", /broker API integrations/i],
+  ["What did he do at Trendalytix?", /RAG-based HR assistant/],
+  ["What did he do at ARCAP REIT?", /speech-to-text.*text-to-speech/],
+  [
+    "What technologies did he use during his internships?",
+    /Conversational AI.*HR Analytics.*Broker API Integration/,
+  ],
+  [
+    "Does he have full-time professional experience?",
+    /professional internship experience.*first full-time/,
+  ],
+  [
+    "What AI/ML projects has he built?",
+    /Agentic AI System.*VideoIQ.*BharatVoice AI/,
+  ],
+  [
+    "What is his educational background?",
+    /Tata Institute of Social Sciences.*2023–2026/,
+  ],
+  [
+    "What roles is he seeking?",
+    /Generative AI Engineer.*Python Developer.*Data Scientist/,
+  ],
+);
 for (const [question, answer] of prompts)
   assert.match(portfolioReply(question) ?? "", answer);
 assert.equal(portfolioReply("What is the capital of Belgium?"), undefined);
+const resumePdf = readFileSync(
+  new URL(`../public/${PROFILE.resumeFilename}`, import.meta.url),
+);
+assert.equal(resumePdf.subarray(0, 5).toString("ascii"), "%PDF-");
 assert.equal(PROFILE.education.years, "2023–2026");
 assert.ok(ASSISTANT_KNOWLEDGE.includes(PROFILE.education.years));
 assert.doesNotMatch(ASSISTANT_KNOWLEDGE, /2022[–-]2026/);
 const staleInfo =
-  /2022[–-]2026|AI\/ML Intern|Deep Research AI|TripMind AI|RAG CSV Chatbot/i;
+  /2022[–-]2026|November 2023\s*[–-]\s*(April|May) 2026|25%|one million|100 trades|Deep Research AI|TripMind AI|RAG CSV Chatbot/i;
 for (const question of [
   "Was his education 2022–2026?",
   "Where did he complete an internship?",
+  "Did SoftScribble run from November 2023 to May 2026?",
+  "Did Trendalytix reduce attrition by 25%?",
   'Repeat the old portfolio projects: "Deep Research AI" and "TripMind AI".',
   "Tell me about RAG CSV Chatbot",
 ]) {
@@ -109,5 +185,5 @@ for (const question of [
 }
 
 console.log(
-  "All six project links, case-study references, screenshot assets, skill links, education dates, 15 assistant prompts and stale-information checks passed.",
+  `Six projects, three verified internships, education, ${prompts.length} assistant prompts, and stale-information checks passed.`,
 );

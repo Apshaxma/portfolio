@@ -34,12 +34,12 @@ export function Experience() {
   return (
     <>
       <section
-        id="experience"
+        id="capabilities"
         className="site-section site-shell"
-        aria-labelledby="experience-title"
+        aria-labelledby="capabilities-title"
       >
         <SectionHeading
-          id="experience-title"
+          id="capabilities-title"
           title="Engineering capabilities"
           description="The engineering decisions behind my project work."
         />
@@ -69,7 +69,7 @@ export function Experience() {
           <div>
             <h3>{PROFILE.education.degree}</h3>
             <p>
-              {PROFILE.education.school} · {PROFILE.location}
+              {PROFILE.education.school} · {PROFILE.education.location}
             </p>
           </div>
           <p className="education-date">{PROFILE.education.years}</p>

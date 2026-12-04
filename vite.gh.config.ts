@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig } from "vite";
+import { portfolioMeta } from "./scripts/portfolio-meta";
 
 // GitHub Pages publishes this repository under /portfolio/.
 // Mirrors vite.config.ts (react + tailwind + @ alias + React dedupe) but omits
@@ -9,7 +10,7 @@ import { defineConfig } from "vite";
 // container. Not used by the dev server.
 export default defineConfig({
   base: "/portfolio/",
-  plugins: [react(), tailwindcss()],
+  plugins: [portfolioMeta, react(), tailwindcss()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

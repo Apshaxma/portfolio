@@ -15,7 +15,7 @@ npm run build:gh
 npm run lint
 ```
 
-The public portfolio and curated assistant answers work without environment variables. If you use Convex locally, set `VITE_CONVEX_URL` in `.env.local`.
+The public portfolio and curated assistant answers work without environment variables. When résumé content changes, print the updated `/resume` page to A4 without browser headers or footers and replace `public/ashutosh-sharma-resume.pdf`. If you use Convex locally, set `VITE_CONVEX_URL` in `.env.local`.
 
 `src/portfolio/data.ts` contains the project evidence, source revisions and profile. Each preview image comes from the repository path recorded in its project entry. The resized previews in `public/projects/` contain UI captures. The portfolio distribution contains no project datasets or model weights. Typography uses Latin subsets of Inter and Space Grotesk under their bundled OFL notices.
 

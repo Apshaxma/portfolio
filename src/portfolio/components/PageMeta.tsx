@@ -1,12 +1,9 @@
 import { useEffect } from "react";
 import { PROFILE } from "../data";
 
-const defaultDescription =
-  "Explore Ashutosh Sharma’s engineering case studies in machine learning, agent orchestration, retrieval and multimodal AI.";
-
 export function PageMeta({
   title,
-  description = defaultDescription,
+  description = PROFILE.seoDescription,
   path = "",
   noindex = false,
 }: {

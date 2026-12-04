@@ -1,3 +1,4 @@
+import { PROFILE } from "../data";
 import { SectionHeading } from "./SectionHeading";
 
 export function About() {
@@ -10,9 +11,10 @@ export function About() {
       <SectionHeading id="about-title" title="About me" />
       <div className="prose-copy">
         <p>
-          I’m Ashutosh Sharma, an AI/ML engineer based in Mumbai. I’m looking
-          for my first full-time role in AI/ML, Machine Learning, Applied AI or
-          Generative AI engineering.
+          I’m {PROFILE.name}, an {PROFILE.role} based in {PROFILE.location}. I
+          graduated in {PROFILE.graduationYear} and am looking for my first
+          full-time role. I’m interested in positions such as{" "}
+          {PROFILE.targets.join(", ")}.
         </p>
         <p>
           My engineering journey has moved from comparing forecasting baselines
