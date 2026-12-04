@@ -1,17 +1,14 @@
-import { Toaster } from "@/components/ui/sonner";
-import { RequireAuth } from "@/components/RequireAuth";
 import { VlyToolbar } from "../vly-toolbar-readonly.tsx";
-import { ConvexAuthProvider } from "@convex-dev/auth/react";
-import { ConvexReactClient } from "convex/react";
 import React, { StrictMode, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
+import Landing from "./pages/Landing";
 import "./index.css";
 
 // Lazy load route components for better code splitting
-const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
-const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
+const ProtectedDashboard = lazy(() => import("./pages/ProtectedDashboard.tsx"));
+const AccountLayout = lazy(() => import("./pages/AccountLayout.tsx"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy.tsx"));
 const ResumePage = lazy(() => import("./pages/Resume.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -82,7 +79,6 @@ class RootErrorBoundary extends React.Component<
 }
 
 const convexUrl = import.meta.env.VITE_CONVEX_URL;
-const convex = convexUrl ? new ConvexReactClient(convexUrl) : null;
 const basename = import.meta.env.BASE_URL;
 
 function RouteSyncer() {
@@ -123,32 +119,16 @@ const routes = (
         <Route path="/" element={<Landing />} />
         <Route path="/resume" element={<ResumePage />} />
         <Route path="/projects/:id" element={<CaseStudy />} />
-        <Route
-          path="/auth"
-          element={
-            convex ? (
-              <AuthPage redirectAfterAuth="/dashboard" />
-            ) : (
-              accountUnavailable
-            )
-          }
-        />
-        <Route
-          path="/dashboard"
-          element={
-            convex ? (
-              <RequireAuth>
-                <Dashboard />
-              </RequireAuth>
-            ) : (
-              accountUnavailable
-            )
-          }
-        />
+        <Route element={convexUrl ? <AccountLayout /> : accountUnavailable}>
+          <Route
+            path="/auth"
+            element={<AuthPage redirectAfterAuth="/dashboard" />}
+          />
+          <Route path="/dashboard" element={<ProtectedDashboard />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
-    <Toaster />
   </BrowserRouter>
 );
 createRoot(document.getElementById("root")!).render(
@@ -159,11 +139,7 @@ createRoot(document.getElementById("root")!).render(
           <VlyToolbar />
         </ToolbarErrorBoundary>
       )}
-      {convex ? (
-        <ConvexAuthProvider client={convex}>{routes}</ConvexAuthProvider>
-      ) : (
-        routes
-      )}
+      {routes}
     </RootErrorBoundary>
   </StrictMode>,
 );

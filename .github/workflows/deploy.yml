@@ -38,6 +38,9 @@ jobs:
       - name: Check portfolio data
         run: npm test
 
+      - name: Lint
+        run: npm run lint
+
       - name: Check Convex types
         run: npx tsc -p src/convex/tsconfig.json
 

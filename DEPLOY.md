@@ -17,6 +17,6 @@ Open the preview under `/portfolio/`. The build writes `dist/` as the artifact r
 
 ## Convex
 
-The workflow sets the public `VITE_CONVEX_URL` used by the existing deployment. The assistant matches common questions against the local project knowledge immediately. For optional cloud answers, deploy the matching `src/convex` code separately and configure `OPENAI_API_KEY` exclusively in Convex. The frontend sends a knowledge revision and falls back locally when the hosted action is absent, older, unreachable or unconfigured. Account and visitor-counter behavior depends on the existing Convex configuration.
+The workflow sets the public `VITE_CONVEX_URL` for the visitor counter and account routes. The browser assistant uses the portfolio knowledge bundled with the release. The hosted action is disconnected from the browser because the existing Convex deployment serves an older contract. Updating the backend requires separate Convex deployment access.
 
 The host-level `robots.txt` at `/robots.txt` is controlled by the root-domain site. This repository publishes its sitemap and a project-local robots file under `/portfolio/`, and emits page-level robots directives.

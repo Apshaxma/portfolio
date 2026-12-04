@@ -1,12 +1,6 @@
-import { api } from "@/convex/_generated/api";
-import { useConvex } from "convex/react";
 import { Bot, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import {
-  FALLBACK_REPLY,
-  KNOWLEDGE_REVISION,
-  portfolioReply,
-} from "../knowledge";
+import { FALLBACK_REPLY, portfolioReply } from "../knowledge";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -25,8 +19,6 @@ export function Assistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([welcome]);
-  const [pending, setPending] = useState(false);
-  const convex = useConvex();
   const launcher = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -36,49 +28,25 @@ export function Assistant() {
   }, [open]);
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [messages, pending, open]);
+  }, [messages, open]);
 
   function close() {
     setOpen(false);
     launcher.current?.focus();
   }
 
-  async function send(question: string) {
+  function send(question: string) {
     const content = question.trim();
-    if (!content || pending) return;
-    const history: Message[] = [...messages, { role: "user", content }];
+    if (!content) return;
+    // The browser only uses release-versioned local answers. The hosted
+    // deployment still serves an older knowledge contract.
+    const reply = portfolioReply(content) ?? FALLBACK_REPLY;
     setInput("");
-    const local = portfolioReply(content);
-    if (local || !convex) {
-      setMessages([
-        ...history,
-        { role: "assistant", content: local ?? FALLBACK_REPLY },
-      ]);
-      return;
-    }
-
-    setMessages(history);
-    setPending(true);
-    let reply = FALLBACK_REPLY;
-    let timer: number | undefined;
-    try {
-      const result = await Promise.race([
-        convex.action(api.portfolio.assistantChat, {
-          messages: history.slice(-8),
-          knowledgeRevision: KNOWLEDGE_REVISION,
-        }),
-        new Promise<null>((resolve) => {
-          timer = window.setTimeout(() => resolve(null), 3500);
-        }),
-      ]);
-      reply = result?.reply || FALLBACK_REPLY;
-    } catch {
-      // The locally curated reply remains available when the backend fails.
-    } finally {
-      window.clearTimeout(timer);
-      setMessages([...history, { role: "assistant", content: reply }]);
-      setPending(false);
-    }
+    setMessages((history) => [
+      ...history,
+      { role: "user", content },
+      { role: "assistant", content: reply },
+    ]);
   }
 
   return (
@@ -122,11 +90,6 @@ export function Assistant() {
                 {message.content}
               </p>
             ))}
-            {pending && (
-              <p className="assistant" role="status">
-                Looking up portfolio information…
-              </p>
-            )}
           </div>
           {messages.length === 1 && (
             <div className="assistant-prompts">
@@ -154,7 +117,7 @@ export function Assistant() {
             <button
               type="submit"
               className="button button-primary"
-              disabled={!input.trim() || pending}
+              disabled={!input.trim()}
               aria-label="Send message"
             >
               <Send size={17} />

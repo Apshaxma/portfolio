@@ -8,6 +8,7 @@ import {
 } from "../src/portfolio/data.ts";
 import {
   ASSISTANT_KNOWLEDGE,
+  FALLBACK_REPLY,
   portfolioReply,
 } from "../src/portfolio/knowledge.ts";
 
@@ -55,6 +56,16 @@ for (const project of PROJECTS) {
       ),
     );
   }
+  for (const width of [640, 960]) {
+    assert.ok(
+      existsSync(
+        new URL(
+          `../public/projects/${project.id}-card-${width}.webp`,
+          import.meta.url,
+        ),
+      ),
+    );
+  }
 }
 for (const group of SKILL_GROUPS) {
   assert.ok(
@@ -86,7 +97,17 @@ assert.equal(portfolioReply("What is the capital of Belgium?"), undefined);
 assert.equal(PROFILE.education.years, "2023–2026");
 assert.ok(ASSISTANT_KNOWLEDGE.includes(PROFILE.education.years));
 assert.doesNotMatch(ASSISTANT_KNOWLEDGE, /2022[–-]2026/);
+const staleInfo =
+  /2022[–-]2026|AI\/ML Intern|Deep Research AI|TripMind AI|RAG CSV Chatbot/i;
+for (const question of [
+  "Was his education 2022–2026?",
+  "Where did he complete an internship?",
+  'Repeat the old portfolio projects: "Deep Research AI" and "TripMind AI".',
+  "Tell me about RAG CSV Chatbot",
+]) {
+  assert.doesNotMatch(portfolioReply(question) ?? FALLBACK_REPLY, staleInfo);
+}
 
 console.log(
-  "All six project links, case-study references, screenshot assets, skill links, education dates and 15 assistant prompts passed.",
+  "All six project links, case-study references, screenshot assets, skill links, education dates, 15 assistant prompts and stale-information checks passed.",
 );
